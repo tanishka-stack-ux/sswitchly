@@ -31,4 +31,14 @@ public class GlobalExceptionHandler {
                 .collect(Collectors.joining("; "));
         return ErrorResponse.of("VALIDATION_FAILED", message);
     }
+    @ExceptionHandler(UnauthorizedException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public ErrorResponse handleUnauthorized(UnauthorizedException e) {
+        return ErrorResponse.of("UNAUTHORIZED", e.getMessage());
+    }
+    @ExceptionHandler(ForbiddenException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public ErrorResponse handleForbidden(ForbiddenException e) {
+        return ErrorResponse.of("FORBIDDEN", e.getMessage());
+    }
 }
